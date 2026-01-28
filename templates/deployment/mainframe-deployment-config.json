@@ -1,0 +1,419 @@
+{
+  "$schema": "https://schema.azure-ai-foundry.com/mainframe-deployment-v1.0.json",
+  "description": "Mainframe deployment configuration template for multiple platforms (IBM z/OS, Unisys ClearPath, Bull GCOS, NEC ACOS)",
+  "platform": "{{platform}}",
+  "deploymentStrategy": {
+    "type": "{{deploymentStrategy}}",
+    "options": {
+      "blueGreen": {
+        "verificationTimeout": 300,
+        "switchoverDelay": 30,
+        "autoRollback": true,
+        "healthCheckEndpoint": "/api/health"
+      },
+      "canary": {
+        "initialPercentage": 10,
+        "incrementPercentage": 20,
+        "incrementInterval": 30,
+        "verificationTimeout": 180,
+        "autoRollback": true
+      },
+      "rolling": {
+        "batchSize": 2,
+        "batchInterval": 60,
+        "verificationTimeout": 120,
+        "autoRollback": true
+      }
+    }
+  },
+  "environments": {
+    "development": {
+      "mainframeHost": "{{mainframe_dev_host}}",
+      "mainframePort": "{{mainframe_dev_port}}",
+      "platformSpecific": {
+        "zos": {
+      "loadLibrary": "DEV.LOADLIB",
+      "copyLibrary": "DEV.COPYLIB",
+      "jclLibrary": "DEV.PROCLIB",
+      "databaseName": "DEVDB01",
+          "transactionPrefix": "DEV"
+        },
+        "clearpath": {
+          "objectLibrary": "DEV/OBJECTLIB",
+          "sourceLibrary": "DEV/SOURCELIB",
+          "wflLibrary": "DEV/WFLPROC",
+          "databaseName": "DEVDMSII",
+          "transactionPrefix": "DEV"
+        },
+        "gcos": {
+          "objectLibrary": "DEV.OBJLIB",
+          "sourceLibrary": "DEV.SRCLIB",
+          "gclLibrary": "DEV.GCLPROC",
+          "databaseName": "DEVIDSII",
+          "transactionPrefix": "DEV"
+        },
+        "acos": {
+          "objectLibrary": "DEV_OBJLIB",
+          "sourceLibrary": "DEV_SRCLIB",
+          "nclLibrary": "DEV_NCLPROC",
+          "databaseName": "DEVAIMDB",
+          "transactionPrefix": "DEV"
+        }
+      },
+      "requiresApproval": false,
+      "approvers": [],
+      "notifications": {
+        "email": ["dev-team@example.com"],
+        "teams": ["DevTeamChannel"]
+      }
+    },
+    "test": {
+      "mainframeHost": "{{mainframe_test_host}}",
+      "mainframePort": "{{mainframe_test_port}}",
+      "platformSpecific": {
+        "zos": {
+      "loadLibrary": "TEST.LOADLIB",
+      "copyLibrary": "TEST.COPYLIB",
+      "jclLibrary": "TEST.PROCLIB",
+      "databaseName": "TESTDB01",
+          "transactionPrefix": "TST"
+        },
+        "clearpath": {
+          "objectLibrary": "TEST/OBJECTLIB",
+          "sourceLibrary": "TEST/SOURCELIB",
+          "wflLibrary": "TEST/WFLPROC",
+          "databaseName": "TESTDMSII",
+          "transactionPrefix": "TST"
+        },
+        "gcos": {
+          "objectLibrary": "TEST.OBJLIB",
+          "sourceLibrary": "TEST.SRCLIB",
+          "gclLibrary": "TEST.GCLPROC",
+          "databaseName": "TESTIDSII",
+          "transactionPrefix": "TST"
+        },
+        "acos": {
+          "objectLibrary": "TEST_OBJLIB",
+          "sourceLibrary": "TEST_SRCLIB",
+          "nclLibrary": "TEST_NCLPROC",
+          "databaseName": "TESTAIMDB",
+          "transactionPrefix": "TST"
+        }
+      },
+      "requiresApproval": true,
+      "approvers": ["test-manager"],
+      "notifications": {
+        "email": ["test-team@example.com"],
+        "teams": ["TestTeamChannel"]
+      }
+    },
+    "staging": {
+      "mainframeHost": "{{mainframe_staging_host}}",
+      "mainframePort": "{{mainframe_staging_port}}",
+      "platformSpecific": {
+        "zos": {
+      "loadLibrary": "STAGING.LOADLIB",
+      "copyLibrary": "STAGING.COPYLIB",
+      "jclLibrary": "STAGING.PROCLIB",
+      "databaseName": "STGDB01",
+          "transactionPrefix": "STG"
+        },
+        "clearpath": {
+          "objectLibrary": "STAGING/OBJECTLIB",
+          "sourceLibrary": "STAGING/SOURCELIB",
+          "wflLibrary": "STAGING/WFLPROC",
+          "databaseName": "STAGINGDMSII",
+          "transactionPrefix": "STG"
+        },
+        "gcos": {
+          "objectLibrary": "STAGING.OBJLIB",
+          "sourceLibrary": "STAGING.SRCLIB",
+          "gclLibrary": "STAGING.GCLPROC",
+          "databaseName": "STAGINGIDSII",
+          "transactionPrefix": "STG"
+        },
+        "acos": {
+          "objectLibrary": "STAGING_OBJLIB",
+          "sourceLibrary": "STAGING_SRCLIB",
+          "nclLibrary": "STAGING_NCLPROC",
+          "databaseName": "STAGINGAIMDB",
+          "transactionPrefix": "STG"
+        }
+      },
+      "requiresApproval": true,
+      "approvers": ["release-manager", "qa-lead"],
+      "notifications": {
+        "email": ["staging-team@example.com"],
+        "teams": ["StagingTeamChannel"]
+      }
+    },
+    "production": {
+      "mainframeHost": "{{mainframe_prod_host}}",
+      "mainframePort": "{{mainframe_prod_port}}",
+      "platformSpecific": {
+        "zos": {
+      "loadLibrary": "PROD.LOADLIB",
+      "copyLibrary": "PROD.COPYLIB",
+      "jclLibrary": "PROD.PROCLIB",
+      "databaseName": "PRODDB01",
+          "transactionPrefix": "PRD"
+        },
+        "clearpath": {
+          "objectLibrary": "PROD/OBJECTLIB",
+          "sourceLibrary": "PROD/SOURCELIB",
+          "wflLibrary": "PROD/WFLPROC",
+          "databaseName": "PRODDMSII",
+          "transactionPrefix": "PRD"
+        },
+        "gcos": {
+          "objectLibrary": "PROD.OBJLIB",
+          "sourceLibrary": "PROD.SRCLIB",
+          "gclLibrary": "PROD.GCLPROC",
+          "databaseName": "PRODIDSII",
+          "transactionPrefix": "PRD"
+        },
+        "acos": {
+          "objectLibrary": "PROD_OBJLIB",
+          "sourceLibrary": "PROD_SRCLIB",
+          "nclLibrary": "PROD_NCLPROC",
+          "databaseName": "PRODAIMDB",
+          "transactionPrefix": "PRD"
+        }
+      },
+      "requiresApproval": true,
+      "approvers": ["release-manager", "operations-lead", "business-owner"],
+      "notifications": {
+        "email": ["operations@example.com", "business-stakeholders@example.com"],
+        "teams": ["ProductionDeployChannel"]
+      },
+      "deploymentWindow": {
+        "dayOfWeek": ["Saturday", "Sunday"],
+        "timeRange": ["22:00", "04:00"]
+      }
+    }
+  },
+  "components": {
+    "zos": {
+    "cobol": {
+      "deploymentType": "load-module",
+      "sourceExtension": ".cbl",
+      "objectExtension": ".load",
+      "verificationMethod": "runtime-test"
+    },
+    "pli": {
+      "deploymentType": "load-module",
+      "sourceExtension": ".pli",
+      "objectExtension": ".load",
+      "verificationMethod": "runtime-test"
+    },
+    "jcl": {
+      "deploymentType": "procedure",
+      "sourceExtension": ".jcl",
+      "verificationMethod": "syntax-check"
+    },
+    "copybook": {
+      "deploymentType": "source",
+      "sourceExtension": ".cpy",
+      "verificationMethod": "reference-check"
+    },
+    "dclgen": {
+      "deploymentType": "source",
+      "sourceExtension": ".dclgen",
+      "verificationMethod": "reference-check"
+      }
+    },
+    "clearpath": {
+      "cobol": {
+        "deploymentType": "object-code",
+        "sourceExtension": ".cob",
+        "objectExtension": ".o",
+        "verificationMethod": "runtime-test"
+      },
+      "algol": {
+        "deploymentType": "object-code",
+        "sourceExtension": ".alg",
+        "objectExtension": ".o",
+        "verificationMethod": "runtime-test"
+      },
+      "wfl": {
+        "deploymentType": "procedure",
+        "sourceExtension": ".wfl",
+        "verificationMethod": "syntax-check"
+      },
+      "copybook": {
+        "deploymentType": "source",
+        "sourceExtension": ".cpy",
+        "verificationMethod": "reference-check"
+      },
+      "dmsdl": {
+        "deploymentType": "source",
+        "sourceExtension": ".dmsdl",
+        "verificationMethod": "reference-check"
+      }
+    },
+    "gcos": {
+      "cobol": {
+        "deploymentType": "object-code",
+        "sourceExtension": ".cob",
+        "objectExtension": ".obj",
+        "verificationMethod": "runtime-test"
+      },
+      "gcl": {
+        "deploymentType": "procedure",
+        "sourceExtension": ".gcl",
+        "verificationMethod": "syntax-check"
+      },
+      "copybook": {
+        "deploymentType": "source",
+        "sourceExtension": ".cpy",
+        "verificationMethod": "reference-check"
+      }
+    },
+    "acos": {
+      "cobol": {
+        "deploymentType": "object-code",
+        "sourceExtension": ".cob",
+        "objectExtension": ".obj",
+        "verificationMethod": "runtime-test"
+      },
+      "ncl": {
+        "deploymentType": "procedure",
+        "sourceExtension": ".ncl",
+        "verificationMethod": "syntax-check"
+      },
+      "copybook": {
+        "deploymentType": "source",
+        "sourceExtension": ".cpy",
+        "verificationMethod": "reference-check"
+      },
+      "aimdefs": {
+        "deploymentType": "source",
+        "sourceExtension": ".aim",
+        "verificationMethod": "reference-check"
+      }
+    }
+  },
+  "verificationTests": {
+    "development": {
+      "runUnitTests": true,
+      "runIntegrationTests": true,
+      "runPerformanceTests": false,
+      "testTimeout": 300
+    },
+    "test": {
+      "runUnitTests": true,
+      "runIntegrationTests": true,
+      "runPerformanceTests": true,
+      "testTimeout": 600
+    },
+    "staging": {
+      "runUnitTests": true,
+      "runIntegrationTests": true,
+      "runPerformanceTests": true,
+      "testTimeout": 900
+    },
+    "production": {
+      "runUnitTests": false,
+      "runIntegrationTests": true,
+      "runPerformanceTests": false,
+      "testTimeout": 300
+    }
+  },
+  "rollback": {
+    "automatic": true,
+    "triggers": {
+      "testFailureThreshold": 10,
+      "deploymentTimeout": 1800,
+      "criticalErrors": ["DB-CORRUPTION", "DATA-INTEGRITY-VIOLATION", "SECURITY-BREACH"]
+    },
+    "strategy": {
+      "type": "full-revert",
+      "options": {
+        "preserveBackup": true,
+        "backupRetentionDays": 7,
+        "notifyOnRollback": true
+      }
+    }
+  },
+  "security": {
+    "scanBeforeDeployment": true,
+    "vulnerabilityThreshold": "medium",
+    "complianceChecks": ["PCI-DSS", "HIPAA", "SOX"],
+    "securityGroups": {
+      "zos": {
+        "development": ["Z-DEV-ACCESS"],
+        "test": ["Z-TEST-ACCESS"],
+        "staging": ["Z-STAGING-ACCESS"],
+        "production": ["Z-PROD-ACCESS", "Z-PROD-ADMIN"]
+      },
+      "clearpath": {
+        "development": ["CP-DEV-ACCESS"],
+        "test": ["CP-TEST-ACCESS"],
+        "staging": ["CP-STAGING-ACCESS"],
+        "production": ["CP-PROD-ACCESS", "CP-PROD-ADMIN"]
+      },
+      "gcos": {
+        "development": ["G-DEV-ACCESS"],
+        "test": ["G-TEST-ACCESS"],
+        "staging": ["G-STAGING-ACCESS"],
+        "production": ["G-PROD-ACCESS", "G-PROD-ADMIN"]
+      },
+      "acos": {
+        "development": ["A-DEV-ACCESS"],
+        "test": ["A-TEST-ACCESS"],
+        "staging": ["A-STAGING-ACCESS"],
+        "production": ["A-PROD-ACCESS", "A-PROD-ADMIN"]
+      }
+    }
+  },
+  "monitoring": {
+    "healthCheck": {
+      "enabled": true,
+      "interval": 60,
+      "timeout": 30,
+      "retries": 3
+    },
+    "metrics": {
+      "collect": true,
+      "interval": 60
+    },
+    "alerts": {
+      "enabled": true,
+      "recipients": ["alerts@example.com"]
+    }
+  },
+  "aiFoundry": {
+    "riskAssessment": {
+      "enabled": true,
+      "threshold": "medium",
+      "categories": ["security", "performance", "compatibility", "business-impact"]
+    },
+    "intelligentRollback": {
+      "enabled": true,
+      "predictionThreshold": 0.7
+    },
+    "anomalyDetection": {
+      "enabled": true,
+      "sensitivity": "medium",
+      "learningPeriod": 7
+    },
+    "platformSpecificConfiguration": {
+      "zos": {
+        "codeAnalysisTechniques": ["static", "runtime"],
+        "transformationStrategies": ["rehost", "refactor", "rearchitect"]
+      },
+      "clearpath": {
+        "codeAnalysisTechniques": ["static", "runtime"],
+        "transformationStrategies": ["rehost", "refactor", "rearchitect"]
+      },
+      "gcos": {
+        "codeAnalysisTechniques": ["static", "runtime"],
+        "transformationStrategies": ["rehost", "refactor", "replace"]
+      },
+      "acos": {
+        "codeAnalysisTechniques": ["static", "runtime"],
+        "transformationStrategies": ["rehost", "refactor", "rearchitect"]
+      }
+    }
+  }
+} 
